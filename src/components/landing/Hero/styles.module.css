@@ -1,0 +1,49 @@
+
+
+.hero {
+  @apply h-[calc(100vh-60px)] w-screen max-w-full m-0 p-4 grid grid-cols-1 relative;
+  /* 第一行：内容自适应；第二行：至少 200px，最多占剩余空间 */
+  grid-template-rows: auto 1fr;
+  place-items: center;
+  letter-spacing: 0.04em;
+  gap: 1.5rem;
+}
+
+.intro {
+  @apply text-center flex flex-col items-center justify-center;
+}
+
+.intro > p {
+  @apply my-2 text-[#6e7b8c] text-base leading-7 px-4;
+  letter-spacing: -0.04em;
+}
+
+
+.hero_title {
+  font-size: clamp(1.5rem, 4.5vw, 4.5rem);
+  line-height: 1.2;
+  margin-bottom: 0.8rem;
+}
+.hero_text {
+  /*最小 理想 最大值*/
+  font-size: clamp(0.5rem, 4.5vw, 1.5rem);
+  line-height: 1.2;
+  margin-bottom: 0.8rem;
+}
+
+/* 👇 关键：图片容器 */
+.heroImageContainer {
+  @apply w-full flex items-center justify-center overflow-hidden;
+  height: 100%;
+  max-height: calc(100vh - 60px - 180px); /* 180px 是文字+按钮的保守估计 */
+}
+
+.heroImage {
+  /* 核心：宽度优先，高度自动，且不超过容器 */
+  max-width: min(100%, 2000px, 95vw);
+  max-height: 100%;
+  height: auto; /* 必须！保持比例 */
+  width: auto;  /* 与 height: auto 配合，按比例缩放 */
+  object-fit: contain;
+  @apply rounded-lg shadow-md;
+}
